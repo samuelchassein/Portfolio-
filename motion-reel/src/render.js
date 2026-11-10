@@ -7,6 +7,6 @@ const grab=async t=>Buffer.from((await pg.evaluate(t=>{renderAt(t);return docume
 if(mode==='preview'){const ts=process.argv.slice(3).map(Number);fs.mkdirSync('prev',{recursive:true});
   for(const t of ts){fs.writeFileSync(`prev/${t.toFixed(2)}.jpg`,await grab(t));}}
 else{const ff=spawn('ffmpeg',['-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','slow','-crf','17','-pix_fmt','yuv420p','video.mp4'],{stdio:['pipe','ignore','inherit']});
-  for(let f=0;f<900;f++){const buf=await grab(f/30);if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));if(f%100==0)console.log('frame',f);}
+  for(let f=0;f<1350;f++){const buf=await grab(f/30);if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));if(f%100==0)console.log('frame',f);}
   ff.stdin.end();await new Promise(r=>ff.on('close',r));}
 await b.close();})();

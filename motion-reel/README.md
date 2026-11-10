@@ -3,7 +3,21 @@
 A 30-second motion-design showreel built around the brand of
 [maison-sensa.netlify.app](https://maison-sensa.netlify.app/).
 
-**Video:** [`maison-sensa-motion-reel.mp4`](./maison-sensa-motion-reel.mp4) — 1920×1080, 30 fps, H.264 + AAC, original synthesized soundtrack (120 BPM, cuts locked to the beat).
+**Version 45 s (recommandée) :** [`maison-sensa-motion-reel-45s.mp4`](./maison-sensa-motion-reel-45s.mp4) — same first 24 s, then an 18-second web section built from real captures of the site.
+
+![poster 45s](./poster-45s.jpg)
+
+| Time | Web section (45 s cut) | What it shows |
+|---|---|---|
+| 24–27 s | Navigation & hero | typed URL, nav hover underlines, CTA highlight, animated callouts |
+| 27–31.5 s | Scroll storytelling | real scroll footage of the home page, chapters (hero parallax, manifesto, deux espaces), scroll rail |
+| 31.5–35.5 s | Pinned section | the 400 vh families section stepping through Frais → Floral → Boisé → Ambré, focus brackets |
+| 35.5–38.5 s | 6-page tour | Diagnostic, Atelier, Boutique, product page, 360° visit, gift card, with beat-synced clicks and page wipes |
+| 38.5–40.6 s | Responsive | desktop + phone mock-up scrolling in sync |
+| 40.6–42 s | System | wall of pages: "Un site, un système." |
+| 42–45 s | Signature | logo lock-up and credits |
+
+**Version 30 s:** [`maison-sensa-motion-reel.mp4`](./maison-sensa-motion-reel.mp4) — 1920×1080, 30 fps, H.264 + AAC, original synthesized soundtrack (120 BPM, cuts locked to the beat).
 
 ![poster](./poster.jpg)
 
@@ -28,7 +42,8 @@ Everything is drawn in code on a single `<canvas>` (`src/reel.html`, which expos
 cd src
 python3 -m http.server 8765 &        # serve the page so the canvas can export frames
 python3 music.py                     # -> music.wav (numpy only)
-node render.js full                  # -> video.mp4 (Playwright + ffmpeg)
+node render.js full                  # -> video.mp4 (Playwright + ffmpeg), 45 s cut
+# the 30 s cut is reel-30s.html + music-30s.py (set the frame count in render.js to 900)
 ffmpeg -i video.mp4 -i music.wav -c:v copy -c:a aac -b:a 256k -shortest out.mp4
 ```
 
